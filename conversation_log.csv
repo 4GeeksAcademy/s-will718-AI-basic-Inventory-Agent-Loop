@@ -1,0 +1,70 @@
+actor,message,tool_call,timestamp
+user,add 5 bags of arabica coffee,,2026-12-11T01:51:42.381882
+agent,"[ERROR] Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}",,2026-12-11T01:51:42.509941
+user,i want add 5 bags of arabica coffe,,2026-12-11T01:56:52.053033
+agent,"[ERROR] Error code: 400 - {'error': {'message': 'The model `mixtral-8x7b-32768` has been decommissioned and is no longer supported. Please refer to https://console.groq.com/docs/deprecations for a recommendation on which model to use instead.', 'type': 'invalid_request_error', 'code': 'model_decommissioned'}}",,2026-12-11T01:56:52.118604
+user,[SESSION ENDED],,2026-12-11T01:57:08.813333
+user,i want 5 bags of arabica coffe,,2026-12-11T01:57:41.710345
+tool,"Calling search_product with {""product_name"": ""arabica coffee""}",search_product,2026-12-11T01:57:42.302404
+tool,"Found product(s) matching 'arabica coffee':
+  - Arabica Coffee: 45 bags
+",search_product,2026-12-11T01:57:42.305488
+agent,"[ERROR] Error code: 400 - {'error': {'message': ""'messages.2' : for 'role:user' the following must be satisfied[('messages.2.content' : one of the following must be satisfied[('messages.2.content' : value must be a string) OR ('messages.2.content.0' : one of the following must be satisfied[('messages.2.content.0.type' : value is not one of the allowed values ['text']) OR ('messages.2.content.0.type' : value is not one of the allowed values ['image_url']) OR ('messages.2.content.0.type' : value is not one of the allowed values ['document'])])])]"", 'type': 'invalid_request_error'}}",,2026-12-11T01:57:42.353752
+user,show products,,2026-12-11T02:03:40.834483
+tool,Calling list_products with {},list_products,2026-12-11T02:03:41.179060
+tool,"Current inventory:
+  - Arabica Coffee: 45 bags
+  - Robusta Coffee: 30 bags
+  - Oat Milk: 50 cartons
+  - Almond Milk: 15 cartons
+  - Sugar: 100 kg
+  - Dark Chocolate: 23 boxes
+  - Espresso Pods: 25 boxes
+",list_products,2026-12-11T02:03:41.182014
+agent,"Here’s your current inventory:
+
+| Product | Stock | Unit |
+|---|---|---|
+| Arabica Coffee | 45 | bags |
+| Robusta Coffee | 30 | bags |
+| Oat Milk | 50 | cartons |
+| Almond Milk | 15 | cartons |
+| Sugar | 100 | kg |
+| Dark Chocolate | 23 | boxes |
+| Espresso Pods | 25 | boxes |
+
+7 products in total. Want me to check for any low-stock alerts or help log a delivery/sale?",,2026-12-11T02:03:42.345511
+user,[SESSION ENDED],,2026-12-11T02:03:42.345773
+user,we just received 25 bags of arabica,,2026-12-11T02:04:15.921338
+tool,"Calling register_delivery with {""product_name"": ""arabica"", ""quantity"": 25}",register_delivery,2026-12-11T02:04:16.566840
+tool,✓ Registered delivery of 25 bags of Arabica Coffee. New stock: 70,register_delivery,2026-12-11T02:04:16.572984
+agent,"Got it — registered the delivery:
+
+- **Product:** Arabica Coffee
+- **Received:** 25 bags
+- **New stock level:** 70 bags",,2026-12-11T02:04:17.240130
+user,[SESSION ENDED],,2026-12-11T02:04:17.240474
+user,what's running low?,,2026-12-11T02:04:27.549637
+tool,Calling get_low_stock_alerts with {},get_low_stock_alerts,2026-12-11T02:04:27.927412
+tool,All products have good stock levels. Nothing running low!,get_low_stock_alerts,2026-12-11T02:04:27.931708
+agent,"Great news — **nothing is running low on stock!** All your products are above their low-stock thresholds at the moment. 🎉
+
+If you'd like, I can:
+- Show you the full current inventory
+- Check the stock level of a specific product
+- Share any other details you need
+
+Just let me know!",,2026-12-11T02:04:28.692701
+user,we sold 10 boxes of dark chocolate,,2026-12-11T02:04:28.693284
+tool,"Calling log_sale with {""product_name"": ""dark chocolate"", ""quantity"": 10}",log_sale,2026-12-11T02:04:29.103053
+tool,✓ Logged sale of 10 boxes of Dark Chocolate. New stock: 13,log_sale,2026-12-11T02:04:29.108970
+agent,"Sale logged ✓ — 10 boxes of **Dark Chocolate** sold. Its stock is now **13 boxes**.
+
+One thing to flag: that's getting close to your low-stock threshold. You may want to plan a reorder soon. Want me to check the rest of your inventory for any other items that might need attention?",,2026-12-11T02:04:29.663972
+user,[SESSION ENDED],,2026-12-11T02:04:29.664484
+user,[SESSION ENDED],,2026-12-11T02:05:36.983989
+user,i want 5 bags of arabica coffee,,2026-12-11T02:08:13.584042
+tool,"Calling log_sale with {""product_name"": ""arabica coffee"", ""quantity"": 5}",log_sale,2026-12-11T02:08:14.396131
+tool,✓ Logged sale of 5 bags of Arabica Coffee. New stock: 65,log_sale,2026-12-11T02:08:14.401826
+agent,I've logged the sale of 5 bags of Arabica Coffee. You're all set! Would you like me to check stock levels for any other products?,,2026-12-11T02:08:15.157315
+user,[SESSION ENDED],,2026-12-11T02:09:24.881380
